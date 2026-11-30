@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff6fa">
+<title>For the best mom ♡</title>
+<style>
+:root{--ink:#70465b;--muted:#a77d91;--pink:#f7dce8;--paper:#fff9fc;--deep:#c65b91}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#ffe8f1,transparent 40%),radial-gradient(ellipse at 90% 80%,#f8e7f4,transparent 42%),var(--paper);color:var(--ink);font-family:Georgia,serif}
+main{width:min(900px,calc(100% - 28px));margin:auto;padding:38px 0 52px;text-align:center}
+.kicker{font:600 11px system-ui;letter-spacing:.22em;text-transform:uppercase;color:#bd7c9c}
+h1{font-weight:400;font-size:clamp(34px,7vw,58px);line-height:1.08;margin:13px 0 10px}
+.subtitle{font-size:clamp(15px,3vw,18px);color:var(--muted);line-height:1.6;max-width:520px;margin:0 auto 26px}
+.art{padding:clamp(5px,2vw,20px);border:1px solid #f2dce7;border-radius:24px;background:#ffffffb8;box-shadow:0 18px 55px #9f59721a}
+canvas{display:block;width:100%;height:auto}
+.caption{font:12px/1.5 system-ui;color:#b48b9e;margin:12px 0 0}
+.message{font-size:clamp(20px,4vw,27px);line-height:1.5;margin:27px auto 8px;max-width:650px}
+.signature{font-size:15px;color:var(--muted);font-style:italic}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0}
+button{border:1px solid #e9c6d7;background:#fff;color:#925b76;border-radius:999px;padding:12px 20px;font:600 13px system-ui;cursor:pointer}
+button:hover{background:#fff0f6}
+details{margin:18px auto 0;text-align:left;max-width:780px;border:1px solid #efd9e4;border-radius:16px;background:#fff9fc;padding:0 16px}
+summary{cursor:pointer;padding:16px 0;font:600 14px system-ui;color:#925b76}
+pre{overflow:auto;max-height:65vh;padding:16px;background:#2c2630;color:#f8eaf1;border-radius:12px;font:12px/1.55 ui-monospace,monospace;white-space:pre}
+footer{margin-top:28px;color:#bd9aaa;font:11px system-ui;letter-spacing:.08em}
+@media(max-width:520px){main{padding-top:28px}.art{border-radius:16px}.caption{font-size:10px}details{padding:0 11px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">a little something made with love</div>
+  <h1>For the best mom <span>♡</span></h1>
+  <p class="subtitle">Небольшой цветок, одна важная кошка и очень много любви.</p>
+  <section class="art">
+    <canvas id="art" width="1260" height="936" aria-label="Анимированный цветок и кошка"></canvas>
+    <p class="caption">Цветок и кошка появляются постепенно — строчка за строчкой.</p>
+  </section>
+  <p class="message">Спасибо за твою заботу, тепло и за то, что ты всегда рядом.</p>
+  <div class="signature">Люблю тебя ♡</div>
+  <div class="actions">
+    <button id="replay" type="button">Повторить анимацию</button>
+    <button id="sourceButton" type="button">Посмотреть код C</button>
+  </div>
+  <details id="source"><summary>Исходный код программы на C</summary><pre><code id="code">Загружаю исходный код…</code></pre></details>
+  <footer>MADE ESPECIALLY FOR YOU · ♡</footer>
+</main>
+<script>
+(() => {
+  const W=105,H=52,CW=12,CH=18;
+  const PINK=213,BRIGHT=205,DARK=201,GREEN=114,WHITE=15,GRAY=250;
+  const palette={213:"#e7a0c2",205:"#f3c3d9",201:"#c65b91",114:"#91b99a",15:"#fffdfd",250:"#d9d7dc",0:"#8b7180"};
+  const canvas=document.getElementById("art"),ctx=canvas.getContext("2d");
+  const cells=Array.from({length:H},()=>Array(W).fill(" "));
+  const colors=Array.from({length:H},()=>Array(W).fill(0));
+  function put(x,y,ch,c){if(x>=0&&x<W&&y>=0&&y<H){cells[y][x]=ch;colors[y][x]=c;}}
+  function ellipse(x,y,cx,cy,rx,ry){const dx=(x-cx)/rx,dy=(y-cy)/ry;return dx*dx+dy*dy<=1;}
+  function triangle(x,y,x1,y1,x2,y2,x3,y3){
+    const a=(x1-x)*(y2-y)-(x2-x)*(y1-y);
+    const b=(x2-x)*(y3-y)-(x3-x)*(y2-y);
+    const c=(x3-x)*(y1-y)-(x1-x)*(y3-y);
+    return (a>=0&&b>=0&&c>=0)||(a<=0&&b<=0&&c<=0);
+  }
+  function drawFlower(){
+    const digits="0123456789",cx=23,cy=13;
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+      const dx=(x-cx)/16,dy=(y-cy)/9,angle=Math.atan2(dy,dx),r=Math.sqrt(dx*dx+dy*dy);
+      const edge=.72+.22*Math.cos(7*angle)+.04*Math.cos(14*angle);
+      if(r<=edge){const n=Math.abs(x*7+y*13+x*y)%10;let shade=PINK;if(r<.3)shade=DARK;else if(n%3===0)shade=BRIGHT;put(x,y,digits[n],shade);}
+    }
+    for(let y=22;y<43;y++){const x=cx+Math.trunc(Math.sin(y*.15)*2);put(x,y,"1",GREEN);put(x+1,y,"0",GREEN);}
+    for(let i=0;i<9;i++){
+      put(cx-i-2,31-Math.trunc(i/2),"0",GREEN);put(cx-i-3,30-Math.trunc(i/2),"1",GREEN);
+      put(cx+i+3,36-Math.trunc(i/2),"0",GREEN);put(cx+i+4,35-Math.trunc(i/2),"1",GREEN);
+    }
+  }
+  function drawHearts(){
+    put(5,8,"<",BRIGHT);put(6,8,"3",BRIGHT);put(43,7,"<",PINK);put(44,7,"3",PINK);
+    put(8,28,"<",DARK);put(9,28,"3",DARK);put(48,31,"<",BRIGHT);put(49,31,"3",BRIGHT);
+    put(38,4,"*",PINK);put(13,40,"*",BRIGHT);put(51,18,"*",DARK);put(56,10,"<",PINK);put(57,10,"3",PINK);
+  }
+  function isCat(x,y){
+    const head=ellipse(x,y,78,13,9,8);
+    const ear1=triangle(x,y,70,11,70,3,76,8);
+    const ear2=triangle(x,y,80,8,87,3,87,12);
+    const body=ellipse(x,y,77,31,11,13),neck=ellipse(x,y,80,23,7,9);
+    const legs=x>=78&&x<=85&&y>=35&&y<=45,backLeg=ellipse(x,y,70,41,8,4);
+    const tail=ellipse(x,y,61,41,9,3)||ellipse(x,y,55,37,4,6)||ellipse(x,y,57,44,6,2);
+    return head||ear1||ear2||body||neck||legs||backLeg||tail;
+  }
+  function drawCat(){
+    const digits="0123456789";
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isCat(x,y)){
+      const n=Math.abs(x*7+y*13+x*y)%10;put(x,y,digits[n],n%4===0?GRAY:WHITE);
+    }
+    put(83,12,"@",DARK);put(87,15,"*",PINK);put(88,14,"-",DARK);put(89,13,"-",DARK);put(88,16,"-",DARK);
+  }
+  function drawMessage(){const s="FOR THE BEST MOM <3";for(let i=0;i<s.length;i++)put(43+i,49,s[i],DARK);}
+  function drawRow(y){
+    ctx.font='15px "Courier New",monospace';ctx.textBaseline="alphabetic";
+    for(let x=0;x<W;x++){const ch=cells[y][x];if(ch!==" "){ctx.fillStyle=palette[colors[y][x]]||palette[0];ctx.fillText(ch,x*CW+1,y*CH+14);}}
+  }
+  let timer=null,shown=0;
+  function animate(){
+    if(timer)clearInterval(timer);
+    ctx.clearRect(0,0,canvas.width,canvas.height);shown=0;
+    timer=setInterval(()=>{drawRow(shown);shown++;if(shown>=H)clearInterval(timer);},45);
+  }
+  drawFlower();drawCat();drawHearts();drawMessage();animate();
+  document.getElementById("replay").addEventListener("click",animate);
+  document.getElementById("sourceButton").addEventListener("click",()=>{
+    const d=document.getElementById("source");d.open=!d.open;d.scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+  fetch("./main.c").then(r=>{if(!r.ok)throw Error();return r.text();})
+    .then(t=>document.getElementById("code").textContent=t)
+    .catch(()=>document.getElementById("code").textContent="Файл main.c не найден. Загрузите его рядом с index.html.");
+})();
+</script>
+</body>
+</html>
